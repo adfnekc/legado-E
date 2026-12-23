@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <io.legado.app.lib.prefs.PreferenceCategory
+        android:title="@string/read_aloud_bt_metadata_config"
+        app:allowDividerAbove="false"
+        app:allowDividerBelow="false"
+        app:iconSpaceReserved="false">
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="chapterName"
+            android:entries="@array/bt_meta_field_title"
+            android:entryValues="@array/bt_meta_field_value"
+            android:key="readAloudBtTitle"
+            android:title="@string/bt_meta_title"
+            app:iconSpaceReserved="false"
+            app:isBottomBackground="true" />
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="paragraph"
+            android:entries="@array/bt_meta_field_title"
+            android:entryValues="@array/bt_meta_field_value"
+            android:key="readAloudBtArtist"
+            android:title="@string/bt_meta_artist"
+            app:iconSpaceReserved="false"
+            app:isBottomBackground="true" />
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="bookName"
+            android:entries="@array/bt_meta_field_title"
+            android:entryValues="@array/bt_meta_field_value"
+            android:key="readAloudBtAlbum"
+            android:title="@string/bt_meta_album"
+            app:iconSpaceReserved="false"
+            app:isBottomBackground="true" />
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="author"
+            android:entries="@array/bt_meta_field_title"
+            android:entryValues="@array/bt_meta_field_value"
+            android:key="readAloudBtGenre"
+            android:title="@string/bt_meta_genre"
+            app:iconSpaceReserved="false"
+            app:isBottomBackground="true" />
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="paragraphProgress"
+            android:entries="@array/bt_meta_track_title"
+            android:entryValues="@array/bt_meta_track_value"
+            android:key="readAloudBtTrack"
+            android:title="@string/bt_meta_track"
+            app:iconSpaceReserved="false"
+            app:isBottomBackground="true" />
+
+        <io.legado.app.lib.prefs.NameListPreference
+            android:defaultValue="100"
+            android:entries="@array/bt_meta_length_title"
+            android:entryValues="@array/bt_meta_length_value"
+            android:key="readAloudBtTextLength"
+            android:summary="@string/bt_meta_text_length_summary"
+            android:title="@string/bt_meta_text_length"
+            app:iconSpaceReserved="false"
+            app:isBottomBackground="true" />
+
+    </io.legado.app.lib.prefs.PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

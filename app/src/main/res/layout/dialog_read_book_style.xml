@@ -184,7 +184,7 @@
         android:id="@+id/rg_page_anim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="11dp"
+        android:layout_marginHorizontal="8dp"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -192,68 +192,160 @@
             android:id="@+id/rb_anim0"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="4dp"
+            android:layout_margin="2dp"
             android:layout_weight="1"
             android:button="@null"
             android:gravity="center"
-            android:padding="5dp"
+            android:padding="3dp"
             android:singleLine="true"
             android:text="@string/page_anim_cover"
+            android:textSize="12sp"
             app:isBottomBackground="true" />
 
         <io.legado.app.lib.theme.view.ThemeRadioNoButton
             android:id="@+id/rb_anim1"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="4dp"
+            android:layout_margin="2dp"
             android:layout_weight="1"
             android:button="@null"
             android:gravity="center"
-            android:padding="5dp"
+            android:padding="3dp"
             android:singleLine="true"
             android:text="@string/page_anim_slide"
+            android:textSize="12sp"
             app:isBottomBackground="true" />
 
         <io.legado.app.lib.theme.view.ThemeRadioNoButton
             android:id="@+id/rb_simulation_anim"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="4dp"
+            android:layout_margin="2dp"
             android:layout_weight="1"
             android:button="@null"
             android:gravity="center"
-            android:padding="5dp"
+            android:padding="3dp"
             android:singleLine="true"
             android:text="@string/page_anim_simulation"
+            android:textSize="12sp"
             app:isBottomBackground="true" />
 
         <io.legado.app.lib.theme.view.ThemeRadioNoButton
             android:id="@+id/rb_scroll_anim"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="4dp"
+            android:layout_margin="2dp"
             android:layout_weight="1"
             android:button="@null"
             android:gravity="center"
-            android:padding="5dp"
+            android:padding="3dp"
             android:singleLine="true"
             android:text="@string/page_anim_scroll"
+            android:textSize="12sp"
             app:isBottomBackground="true" />
 
         <io.legado.app.lib.theme.view.ThemeRadioNoButton
             android:id="@+id/rb_no_anim"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="4dp"
+            android:layout_margin="2dp"
             android:layout_weight="1"
             android:button="@null"
             android:gravity="center"
-            android:padding="5dp"
+            android:padding="3dp"
             android:singleLine="true"
             android:text="@string/page_anim_none"
+            android:textSize="12sp"
+            app:isBottomBackground="true" />
+
+        <io.legado.app.lib.theme.view.ThemeRadioNoButton
+            android:id="@+id/rb_ripple_anim"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1"
+            android:button="@null"
+            android:gravity="center"
+            android:padding="3dp"
+            android:singleLine="true"
+            android:text="@string/page_anim_water_ripple"
+            android:textSize="12sp"
             app:isBottomBackground="true" />
 
     </RadioGroup>
+
+    <LinearLayout
+        android:id="@+id/ll_ripple_speed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_ripple_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.75"
+            android:text="@string/water_ripple_speed"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/rg_ripple_speed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <io.legado.app.lib.theme.view.ThemeRadioNoButton
+                android:id="@+id/rb_ripple_speed_320"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                android:layout_weight="1"
+                android:button="@null"
+                android:gravity="center"
+                android:padding="4dp"
+                android:singleLine="true"
+                android:text="@string/water_ripple_speed_032"
+                android:textSize="12sp"
+                app:isBottomBackground="true" />
+
+            <io.legado.app.lib.theme.view.ThemeRadioNoButton
+                android:id="@+id/rb_ripple_speed_200"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                android:layout_weight="1"
+                android:button="@null"
+                android:gravity="center"
+                android:padding="4dp"
+                android:singleLine="true"
+                android:text="@string/water_ripple_speed_020"
+                android:textSize="12sp"
+                app:isBottomBackground="true" />
+
+            <io.legado.app.lib.theme.view.ThemeRadioNoButton
+                android:id="@+id/rb_ripple_speed_120"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="3dp"
+                android:layout_weight="1"
+                android:button="@null"
+                android:gravity="center"
+                android:padding="4dp"
+                android:singleLine="true"
+                android:text="@string/water_ripple_speed_012"
+                android:textSize="12sp"
+                app:isBottomBackground="true" />
+
+        </RadioGroup>
+
+    </LinearLayout>
 
     <View
         android:id="@+id/vw_bg_fg1"

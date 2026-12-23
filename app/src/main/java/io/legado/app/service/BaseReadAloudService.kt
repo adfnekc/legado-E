@@ -14,7 +14,6 @@ import android.media.AudioManager
 import android.net.wifi.WifiManager
 import android.os.Bundle
 import android.os.PowerManager
-import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.telephony.PhoneStateListener
@@ -34,7 +33,10 @@ import io.legado.app.constant.IntentAction
 import io.legado.app.constant.NotificationId
 import io.legado.app.constant.PreferKey
 import io.legado.app.constant.Status
+import io.legado.app.help.BtMetadataFields
+import io.legado.app.help.BtMetadataSource
 import io.legado.app.help.MediaHelp
+import io.legado.app.help.ReadAloudBtMetadata
 import io.legado.app.help.config.AppConfig
 import io.legado.app.help.coroutine.Coroutine
 import io.legado.app.help.glide.ImageLoader
@@ -128,6 +130,9 @@ abstract class BaseReadAloudService : BaseService(),
     private var upNotificationJob: Coroutine<*>? = null
     private var cover: Bitmap =
         BitmapFactory.decodeResource(appCtx.resources, R.drawable.icon_read_book)
+
+    /** 上一次推给车机的字段, 没变化就不重复推送 */
+    private var lastBtMetadataFields: BtMetadataFields? = null
     var pageChanged = false
     private var toLast = false
     var paragraphStartPos = 0
@@ -181,6 +186,18 @@ abstract class BaseReadAloudService : BaseService(),
                 PreferKey.ignoreAudioFocus,
                 PreferKey.pauseReadAloudWhilePhoneCalls -> {
                     initPhoneStateListener()
+                }
+
+                PreferKey.readAloudBtMetadata,
+                PreferKey.readAloudBtTitle,
+                PreferKey.readAloudBtArtist,
+                PreferKey.readAloudBtAlbum,
+                PreferKey.readAloudBtGenre,
+                PreferKey.readAloudBtTrack,
+                PreferKey.readAloudBtTextLength -> {
+                    // 设置变了, 清掉去重缓存后重新推送
+                    lastBtMetadataFields = null
+                    upMediaMetadata()
                 }
             }
         }
@@ -517,25 +534,30 @@ abstract class BaseReadAloudService : BaseService(),
         mediaSessionCompat.isActive = true
     }
 
-    private fun upMediaMetadata() {
-        var nTitle: String = when {
-            pause -> getString(R.string.read_aloud_pause)
-            timeMinute > 0 -> getString(
-                R.string.read_aloud_timer,
-                timeMinute
-            )
-
-            else -> getString(R.string.read_aloud_t)
-        }
-        nTitle += ": ${ReadBook.book?.name}"
-        val metadata = MediaMetadataCompat.Builder()
-            .putBitmap(MediaMetadataCompat.METADATA_KEY_ART, cover)
-            .putText(MediaMetadataCompat.METADATA_KEY_TITLE, ReadBook.curTextChapter?.title ?: "null")
-            .putText(MediaMetadataCompat.METADATA_KEY_ARTIST, nTitle)
-            .putText(MediaMetadataCompat.METADATA_KEY_ALBUM, ReadBook.book?.author ?: "null")
-//            .putLong(MediaMetadataCompat.METADATA_KEY_DURATION, nowSpeak.toLong())
-            .build()
-        mediaSessionCompat.setMetadata(metadata)
+    /**
+     * 更新媒体元数据, 也就是蓝牙车机(AVRCP)上显示的书名/章节名/当前段落
+     *
+     * 只在段落切换、播放暂停等时机调用, 内容没变化时不会重复推送。
+     */
+    fun upMediaMetadata() {
+        if (!AppConfig.readAloudBtMetadata) return
+        val book = ReadBook.book
+        val textChapter = ReadBook.curTextChapter
+        val paragraph = contentList.getOrNull(nowSpeak).orEmpty()
+        val source = BtMetadataSource(
+            bookName = book?.name.orEmpty(),
+            chapterName = textChapter?.title.orEmpty(),
+            author = book?.author.orEmpty(),
+            paragraph = paragraph,
+            paragraphIndex = nowSpeak,
+            paragraphCount = contentList.size,
+            chapterIndex = ReadBook.durChapterIndex,
+            chapterCount = book?.totalChapterNum ?: 0
+        )
+        val fields = ReadAloudBtMetadata.resolve(source)
+        if (fields == lastBtMetadataFields) return
+        lastBtMetadataFields = fields
+        mediaSessionCompat.setMetadata(fields.toMediaMetadata(cover))
     }
 
     /**

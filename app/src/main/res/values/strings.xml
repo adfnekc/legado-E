@@ -388,6 +388,12 @@
     <string name="page_anim_simulation">Simulation</string>
     <string name="page_anim_scroll">Scroll</string>
     <string name="page_anim_none">None</string>
+    <string name="page_anim_water_ripple">Water ripple</string>
+    <string name="page_anim_water_ripple_sim">Water ripple (simulated)</string>
+    <string name="water_ripple_speed">Water ripple speed</string>
+    <string name="water_ripple_speed_032">0.32s</string>
+    <string name="water_ripple_speed_020">0.20s</string>
+    <string name="water_ripple_speed_012">0.12s</string>
     <string name="up_change_source_last_chapter_t">Update the latest chapter after changed origin in the background</string>
     <string name="up_change_source_last_chapter_s">if enabled,the update will start 1 minute later when the software is run</string>
     <string name="behavior_main_t">Auto hide ToolBar</string>
@@ -1343,4 +1349,23 @@
     <string name="click_image_way">点击图片方式</string>
     <string name="auto_update_summary">每天自动检查软件是否更新</string>
     <string name="shibboleth">口令</string>
+
+    <string name="read_aloud_bt_metadata">Show book/chapter/paragraph on car screen</string>
+    <string name="read_aloud_bt_metadata_summary">Send book name, chapter name and current paragraph to the car head unit over Bluetooth AVRCP (the phone notification is unaffected)</string>
+    <string name="read_aloud_bt_metadata_config">Car display field mapping</string>
+    <string name="read_aloud_bt_metadata_config_summary">Choose what each of the three car display slots shows</string>
+    <string name="bt_meta_title">Title (main line)</string>
+    <string name="bt_meta_artist">Artist (second line)</string>
+    <string name="bt_meta_album">Album</string>
+    <string name="bt_meta_genre">Genre</string>
+    <string name="bt_meta_track">Track number</string>
+    <string name="bt_meta_text_length">Max characters per line</string>
+    <string name="bt_meta_text_length_summary">Car head units usually show one or two lines; longer text is truncated</string>
+    <string name="bt_meta_none">Do not show</string>
+    <string name="bt_meta_book_name">Book name</string>
+    <string name="bt_meta_chapter_name">Chapter name</string>
+    <string name="bt_meta_paragraph">Current paragraph</string>
+    <string name="bt_meta_author">Author</string>
+    <string name="bt_meta_paragraph_progress">Paragraph progress</string>
+    <string name="bt_meta_chapter_progress">Chapter progress</string>
 </resources>

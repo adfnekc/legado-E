@@ -105,6 +105,7 @@ class ReadAloudConfigDialog : BasePrefDialogFragment() {
             when (preference.key) {
                 PreferKey.ttsEngine -> showDialogFragment(SpeakEngineDialog())
                 "sysTtsConfig" -> IntentHelp.openTTSSetting()
+                "readAloudBtMetadataConfig" -> showDialogFragment(ReadAloudBtMetadataDialog())
             }
             return super.onPreferenceTreeClick(preference)
         }

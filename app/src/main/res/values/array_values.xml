@@ -63,4 +63,48 @@
         <item>en</item>
     </string-array>
 
+    <string-array name="bt_meta_field_title">
+        <item>@string/bt_meta_none</item>
+        <item>@string/bt_meta_book_name</item>
+        <item>@string/bt_meta_chapter_name</item>
+        <item>@string/bt_meta_paragraph</item>
+        <item>@string/bt_meta_author</item>
+    </string-array>
+
+    <string-array name="bt_meta_field_value">
+        <item>none</item>
+        <item>bookName</item>
+        <item>chapterName</item>
+        <item>paragraph</item>
+        <item>author</item>
+    </string-array>
+
+    <string-array name="bt_meta_track_title">
+        <item>@string/bt_meta_none</item>
+        <item>@string/bt_meta_paragraph_progress</item>
+        <item>@string/bt_meta_chapter_progress</item>
+    </string-array>
+
+    <string-array name="bt_meta_track_value">
+        <item>none</item>
+        <item>paragraphProgress</item>
+        <item>chapterProgress</item>
+    </string-array>
+
+    <string-array name="bt_meta_length_title">
+        <item>∞</item>
+        <item>30</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+    </string-array>
+
+    <string-array name="bt_meta_length_value">
+        <item>0</item>
+        <item>30</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+    </string-array>
+
 </resources>

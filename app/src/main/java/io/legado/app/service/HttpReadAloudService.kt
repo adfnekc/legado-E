@@ -137,6 +137,8 @@ class HttpReadAloudService : BaseReadAloudService(),
         paragraphStartPos = 0
         if (nowSpeak < contentList.lastIndex) {
             nowSpeak++
+            // 蓝牙车机同步显示当前段落
+            upMediaMetadata()
         } else {
             nextChapter()
         }

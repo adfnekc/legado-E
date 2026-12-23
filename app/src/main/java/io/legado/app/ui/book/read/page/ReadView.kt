@@ -24,6 +24,7 @@ import io.legado.app.ui.book.read.page.delegate.CoverPageDelegate
 import io.legado.app.ui.book.read.page.delegate.HorizontalPageDelegate
 import io.legado.app.ui.book.read.page.delegate.NoAnimPageDelegate
 import io.legado.app.ui.book.read.page.delegate.PageDelegate
+import io.legado.app.ui.book.read.page.delegate.RipplePageDelegate
 import io.legado.app.ui.book.read.page.delegate.ScrollPageDelegate
 import io.legado.app.ui.book.read.page.delegate.SimulationPageDelegate
 import io.legado.app.ui.book.read.page.delegate.SlidePageDelegate
@@ -539,6 +540,10 @@ class ReadView(context: Context, attrs: AttributeSet) :
 
             PageAnim.scrollPageAnim -> if (pageDelegate !is ScrollPageDelegate) {
                 pageDelegate = ScrollPageDelegate(this)
+            }
+
+            PageAnim.ripplePageAnim -> if (pageDelegate !is RipplePageDelegate) {
+                pageDelegate = RipplePageDelegate(this)
             }
 
             else -> if (pageDelegate !is NoAnimPageDelegate) {

@@ -12,6 +12,7 @@ import io.legado.app.R
 import io.legado.app.base.BaseDialogFragment
 import io.legado.app.base.adapter.ItemViewHolder
 import io.legado.app.base.adapter.RecyclerAdapter
+import io.legado.app.constant.PageAnim
 import io.legado.app.constant.EventBus
 import io.legado.app.databinding.DialogReadBookStyleBinding
 import io.legado.app.databinding.ItemReadStyleBinding
@@ -73,6 +74,7 @@ class ReadStyleDialog : BaseDialogFragment(R.layout.dialog_read_book_style),
         val textColor = requireContext().getPrimaryTextColor(isLight)
         rootView.setBackgroundColor(bg)
         tvPageAnim.setTextColor(textColor)
+        tvRippleSpeed.setTextColor(textColor)
         tvBgTs.setTextColor(textColor)
         tvShareLayout.setTextColor(textColor)
         dsbTextSize.valueFormat = {
@@ -138,6 +140,15 @@ class ReadStyleDialog : BaseDialogFragment(R.layout.dialog_read_book_style),
             ReadBookConfig.pageAnim = binding.rgPageAnim.getIndexById(checkedId)
             callBack?.upPageAnim()
             ReadBook.loadContent(false)
+            upRippleSpeedVisibility()
+        }
+        rgRippleSpeed.setOnCheckedChangeListener { _, checkedId ->
+            val speed = when (rgRippleSpeed.getIndexById(checkedId)) {
+                1 -> 200
+                2 -> 120
+                else -> 320
+            }
+            AppConfig.ripplePageAnimSpeed = speed
         }
         cbShareLayout.onCheckedChangeListener = { _, isChecked ->
             ReadBookConfig.shareLayout = isChecked
@@ -190,12 +201,24 @@ class ReadStyleDialog : BaseDialogFragment(R.layout.dialog_read_book_style),
                 rgPageAnim.check(rgPageAnim[it].id)
             }
         }
+        val speedIndex = when (AppConfig.ripplePageAnimSpeed) {
+            200 -> 1
+            120 -> 2
+            else -> 0
+        }
+        rgRippleSpeed.check(rgRippleSpeed[speedIndex].id)
+        upRippleSpeedVisibility()
         ReadBookConfig.let {
             dsbTextSize.progress = it.textSize - 5
             dsbTextLetterSpacing.progress = (it.letterSpacing * 100).toInt() + 50
             dsbLineSize.progress = it.lineSpacingExtra
             dsbParagraphSpacing.progress = it.paragraphSpacing
         }
+    }
+
+    private fun upRippleSpeedVisibility() {
+        binding.llRippleSpeed.visibility =
+            if (ReadBook.pageAnim() == PageAnim.ripplePageAnim) View.VISIBLE else View.GONE
     }
 
     override val curFontPath: String

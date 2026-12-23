@@ -369,6 +369,7 @@ abstract class BaseReadBookActivity :
         items.add(getString(R.string.page_anim_simulation))
         items.add(getString(R.string.page_anim_scroll))
         items.add(getString(R.string.page_anim_none))
+        items.add(getString(R.string.page_anim_water_ripple_sim))
         selector(R.string.page_anim, items) { _, i ->
             ReadBook.book?.setPageAnim(i - 1)
             success()

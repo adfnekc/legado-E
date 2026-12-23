@@ -207,6 +207,8 @@ class TTSReadAloudService : BaseReadAloudService(), TextToSpeech.OnInitListener 
                 }
                 upTtsProgress(readAloudNumber + 1)
             }
+            // 蓝牙车机同步显示当前段落
+            upMediaMetadata()
         }
 
         override fun onDone(s: String) {

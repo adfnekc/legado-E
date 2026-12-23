@@ -48,6 +48,20 @@
             android:key="streamReadAloudAudio"
             app:iconSpaceReserved="false" />
 
+        <io.legado.app.lib.prefs.SwitchPreference
+            android:defaultValue="true"
+            android:title="@string/read_aloud_bt_metadata"
+            android:summary="@string/read_aloud_bt_metadata_summary"
+            android:key="readAloudBtMetadata"
+            app:iconSpaceReserved="false" />
+
+        <io.legado.app.lib.prefs.Preference
+            android:title="@string/read_aloud_bt_metadata_config"
+            android:summary="@string/read_aloud_bt_metadata_config_summary"
+            android:key="readAloudBtMetadataConfig"
+            android:dependency="readAloudBtMetadata"
+            app:iconSpaceReserved="false" />
+
         <io.legado.app.lib.prefs.Preference
             android:title="@string/speak_engine"
             android:summary="TTS"

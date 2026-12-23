@@ -386,6 +386,12 @@
     <string name="page_anim_simulation">仿真</string>
     <string name="page_anim_scroll">滚动</string>
     <string name="page_anim_none">无动画</string>
+    <string name="page_anim_water_ripple">水波纹</string>
+    <string name="page_anim_water_ripple_sim">水波纹（模拟）</string>
+    <string name="water_ripple_speed">水波纹速度</string>
+    <string name="water_ripple_speed_032">0.32s</string>
+    <string name="water_ripple_speed_020">0.20s</string>
+    <string name="water_ripple_speed_012">0.12s</string>
     <string name="disable_manga_page_anim">禁用翻页动画</string>
     <string name="up_change_source_last_chapter_t">后台更新换源最新章节</string>
     <string name="up_change_source_last_chapter_s">开启则会在软件打开 1 分钟后开始更新</string>
@@ -1236,4 +1242,23 @@
     <string name="auto_check_new_backup_t">自动检查新备份</string>
     <string name="auto_check_new_backup_s">打开软件时检查是否有新备份，有新备份时提示是否更新</string>
     <string name="sys_image_picker">系统图片选择器</string>
+
+    <string name="read_aloud_bt_metadata">车机蓝牙显示书名/章节/段落</string>
+    <string name="read_aloud_bt_metadata_summary">通过蓝牙 AVRCP 把书名、章节名和当前朗读段落发送到车机屏幕（不影响手机通知）</string>
+    <string name="read_aloud_bt_metadata_config">车机显示字段映射</string>
+    <string name="read_aloud_bt_metadata_config_summary">自定义车机三个显示槽位分别放什么内容</string>
+    <string name="bt_meta_title">歌名（车机主标题）</string>
+    <string name="bt_meta_artist">歌手（车机副标题）</string>
+    <string name="bt_meta_album">专辑</string>
+    <string name="bt_meta_genre">流派</string>
+    <string name="bt_meta_track">曲目号</string>
+    <string name="bt_meta_text_length">单行最大字数</string>
+    <string name="bt_meta_text_length_summary">车机一般只显示一两行，单行超出后自动截断</string>
+    <string name="bt_meta_none">不显示</string>
+    <string name="bt_meta_book_name">书名</string>
+    <string name="bt_meta_chapter_name">章节名</string>
+    <string name="bt_meta_paragraph">当前段落</string>
+    <string name="bt_meta_author">作者</string>
+    <string name="bt_meta_paragraph_progress">段落进度</string>
+    <string name="bt_meta_chapter_progress">章节进度</string>
 </resources>

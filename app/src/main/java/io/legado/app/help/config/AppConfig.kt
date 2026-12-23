@@ -6,6 +6,7 @@ import io.legado.app.BuildConfig
 import io.legado.app.constant.AppConst
 import io.legado.app.constant.PreferKey
 import io.legado.app.data.appDb
+import io.legado.app.help.BtMetadataField
 import io.legado.app.utils.GSON
 import io.legado.app.utils.canvasrecorder.CanvasRecorderFactory
 import io.legado.app.utils.fromJsonObject
@@ -574,6 +575,50 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
 
     val streamReadAloudAudio get() = appCtx.getPrefBoolean(PreferKey.streamReadAloudAudio, false)
 
+    /** 是否把书名/章节名/当前段落通过蓝牙 AVRCP 发给车机 */
+    val readAloudBtMetadata
+        get() = appCtx.getPrefBoolean(PreferKey.readAloudBtMetadata, true)
+
+    val readAloudBtTitle
+        get() = BtMetadataField.fromValue(
+            appCtx.getPrefString(PreferKey.readAloudBtTitle, BtMetadataField.CHAPTER_NAME.value)
+        )
+
+    val readAloudBtArtist
+        get() = BtMetadataField.fromValue(
+            appCtx.getPrefString(PreferKey.readAloudBtArtist, BtMetadataField.PARAGRAPH.value)
+        )
+
+    val readAloudBtAlbum
+        get() = BtMetadataField.fromValue(
+            appCtx.getPrefString(PreferKey.readAloudBtAlbum, BtMetadataField.BOOK_NAME.value)
+        )
+
+    val readAloudBtGenre
+        get() = BtMetadataField.fromValue(
+            appCtx.getPrefString(PreferKey.readAloudBtGenre, BtMetadataField.AUTHOR.value)
+        )
+
+    val readAloudBtTrack
+        get() = BtMetadataField.fromValue(
+            appCtx.getPrefString(
+                PreferKey.readAloudBtTrack,
+                BtMetadataField.PARAGRAPH_PROGRESS.value
+            )
+        )
+
+    /** 文本槽位最大字符数, 0 表示不截断 */
+    val readAloudBtTextLength
+        get() = appCtx.getPrefString(PreferKey.readAloudBtTextLength, "100")?.toIntOrNull() ?: 100
+
+    /** 水波纹翻页时长，毫秒。选项为 320 / 200 / 120，默认 320。 */
+    var ripplePageAnimSpeed: Int
+        get() = appCtx.getPrefInt(PreferKey.ripplePageAnimSpeed, 320)
+            .takeIf { it == 320 || it == 200 || it == 120 } ?: 320
+        set(value) {
+            appCtx.putPrefInt(PreferKey.ripplePageAnimSpeed, value)
+        }
+
     val doublePageHorizontal: String?
         get() = appCtx.getPrefString(PreferKey.doublePageHorizontal)
 
@@ -823,4 +868,3 @@ object AppConfig : SharedPreferences.OnSharedPreferenceChangeListener {
 
     val autoUpdateVariant get() = appCtx.getPrefBoolean("autoUpdateVariant", true)
 }
-
